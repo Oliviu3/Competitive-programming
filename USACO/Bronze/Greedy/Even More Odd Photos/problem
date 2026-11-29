@@ -1,0 +1,58 @@
+#include <bits/stdc++.h>
+
+using namespace std;
+int main()
+{
+    int n,e=0,o=0;
+    cin>>n;
+    for(int i=1;i<=n;i++)
+    {
+        int x;
+        cin>>x;
+        if (x%2==0)
+        {
+            e++;
+        }
+        else
+            o++;
+    }
+    int ans=0,i=0;
+    while (e || o)
+    {
+        if (i%2==0)
+        {
+            if (e>0)
+            {
+                ans++;
+                e--;
+            }
+            else if (o>1)
+            {
+                ans++;
+                o-=2;
+            }
+            else
+            {
+                ans--;
+                e=0;
+                o=0;
+                break;
+            }
+        }
+        else
+        {
+            if (o>=1)
+            {
+                ans++;
+                o--;
+            }
+            else
+            {
+               e=0;
+                o=0;
+            }
+        }
+        i++;
+    }
+    cout<<ans<<endl;
+}
