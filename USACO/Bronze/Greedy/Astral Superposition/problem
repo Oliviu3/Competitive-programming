@@ -1,0 +1,74 @@
+
+#include <bits/stdc++.h>
+
+using namespace std;
+
+int main()
+{
+    int t, n, a, b;
+    cin >> t;
+
+    while(t--)
+    {
+        cin >> n >> a >> b;
+
+        vector<string> v(n);
+        vector<vector<bool>> g(n, vector<bool>(n, false));
+
+        for(int i = 0; i < n; i++)
+            cin >> v[i];
+
+        int ans = 0;
+        bool ok = false;
+
+        for(int i = 0; i < n; i++)
+        {
+            for(int j = 0; j < n; j++)
+            {
+                if(a == 0 && b == 0)
+                {
+                    if(v[i][j] != 'W')
+                        ans++;
+
+                    continue;
+                }
+
+                if(v[i][j] == 'W')
+                    continue;
+
+                if(v[i][j] == 'B')
+                {
+                    if(i-b < 0 || j-a < 0 ||
+                       v[i-b][j-a] == 'W')
+                    {
+                        ok = true;
+                        break;
+                    }
+
+                    ans++;
+                    g[i][j] = true;
+                }
+                else if(v[i][j] == 'G')
+                {
+                    if(i+b < n && j+a < n &&
+                       v[i+b][j+a] == 'B')
+                    {
+                        ans++;
+                        g[i][j] = true;
+                    }
+                    else if(i-b < 0 || j-a < 0 ||
+                            !g[i-b][j-a])
+                    {
+                        ans++;
+                        g[i][j] = true;
+                    }
+                }
+            }
+
+            if(ok)
+                break;
+        }
+
+        cout << (ok ? -1 : ans) << endl;
+    }
+}
