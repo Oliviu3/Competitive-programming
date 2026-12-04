@@ -8,6 +8,7 @@ int main()
     cin>>n>>m>>k;
     vector<int> v(n,0);
     vector<int> s(m);
+    vector<bool>s1(m,true);
     for(int i=0; i<m; i++)
     {
         int x;
@@ -25,33 +26,54 @@ int main()
             cout<<b;
             ok=1;
         }
-
-        auto it=find(s.begin(),s.end(),a);
-
-        if(it!=s.end())
+        auto g=find(s.begin(),s.end(),a);
+        if(g!=s.end())
         {
-            s[it]=0;
+            s1[g-s.begin()]=0;
         }
         v[b-1]=a;
     }
     if(ok==0)
     {
-
-        for(int j=0; j<m; j++)
+        auto it=find(s.begin(),s.end(),1);
+        if(it!=s.end())
         {
-            for(int i=0; i<n; i++)
+            int r=0;
+            for(int i=0; i<m; i++)
             {
-                if(s[j]==v[i])
+                if (s1[i])
                 {
-                    int t=j-1;
-                    s[j]=0;
-                    for(int l=i-1; t>=0 && l>=0;  l--)
+                    for(int j=r; j<n; j++)
                     {
-                        if(v[l]==0 && s[t])
+                        if (v[j]==0)
                         {
-                            v[l]=s[t];
-                            s[t]=0;
-                            t--;
+                            v[j]=s[i];
+                            s1[i]=0;
+                            break;
+                        }
+                    }
+                }
+                r=find(v.begin(),v.end(),s[i])-v.begin()+1;
+            }
+        }
+        else
+        {
+            for(int j=0; j<m; j++)
+            {
+                for(int i=0; i<n; i++)
+                {
+                    if(s[j]==v[i])
+                    {
+                        int t=j-1;
+                        s1[j]=0;
+                        for(int l=i-1; t>=0 && l>=0;  l--)
+                        {
+                            if(v[l]==0 && s1[t])
+                            {
+                                v[l]=s[t];
+                                s1[t]=0;
+                                t--;
+                            }
                         }
                     }
                 }
@@ -60,7 +82,7 @@ int main()
         int ans=-1;
         for(int i=0; i<n; i++)
         {
-            if(v[i]==0)
+            if(v[i]==0 && ans==-1)
             {
                 ans=i+1;
             }
@@ -76,11 +98,5 @@ int main()
             cout<<ans;
         }
     }
-    cout<<endl;
-    for(int i=0; i<n; i++)
-    {
-        cout<<v[i]<<" ";
-    }
+
 }
-
-
