@@ -1,0 +1,86 @@
+#include <bits/stdc++.h>
+
+using namespace std;
+
+int main()
+{
+    int n,m,k;
+    cin>>n>>m>>k;
+    vector<int> v(n,0);
+    vector<int> s(m);
+    for(int i=0; i<m; i++)
+    {
+        int x;
+        cin>>x;
+        s[i]=x;
+    }
+    int ok=0;
+
+    for(int i=0; i<k; i++)
+    {
+        int a,b;
+        cin>>a>>b;
+        if(a==1)
+        {
+            cout<<b;
+            ok=1;
+        }
+
+        auto it=find(s.begin(),s.end(),a);
+
+        if(it!=s.end())
+        {
+            s[it]=0;
+        }
+        v[b-1]=a;
+    }
+    if(ok==0)
+    {
+
+        for(int j=0; j<m; j++)
+        {
+            for(int i=0; i<n; i++)
+            {
+                if(s[j]==v[i])
+                {
+                    int t=j-1;
+                    s[j]=0;
+                    for(int l=i-1; t>=0 && l>=0;  l--)
+                    {
+                        if(v[l]==0 && s[t])
+                        {
+                            v[l]=s[t];
+                            s[t]=0;
+                            t--;
+                        }
+                    }
+                }
+            }
+        }
+        int ans=-1;
+        for(int i=0; i<n; i++)
+        {
+            if(v[i]==0)
+            {
+                ans=i+1;
+            }
+            else if(v[i]==1)
+            {
+                cout<<i+1;
+                ans=-1;
+                break;
+            }
+        }
+        if(ans!=-1)
+        {
+            cout<<ans;
+        }
+    }
+    cout<<endl;
+    for(int i=0; i<n; i++)
+    {
+        cout<<v[i]<<" ";
+    }
+}
+
+
