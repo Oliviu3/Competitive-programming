@@ -7,7 +7,7 @@ int main()
     int n,u;
     cin>>n>>u;
     vector<vector<char>> v(n,vector<char>(n));
-    vector<int> k(n);
+    vector<vector<int>> k(n,vector<int>(n));
     for(int i=0; i<n; i++)
     {
         for(int j=0; j<n; j++)
@@ -29,7 +29,7 @@ int main()
             h++;
         }
 
-         if(v[j/g][n-1-(j%g)]=='.')
+        if(v[j/g][n-1-(j%g)]=='.')
         {
             p++;
         }
@@ -37,7 +37,7 @@ int main()
         {
             h++;
         }
-         if(v[n-1-(j/g)][j%g]=='.')
+        if(v[n-1-(j/g)][j%g]=='.')
         {
             p++;
         }
@@ -45,7 +45,7 @@ int main()
         {
             h++;
         }
-         if(v[n-1-(j/g)][n-1-(j%g)]=='.')
+        if(v[n-1-(j/g)][n-1-(j%g)]=='.')
         {
             p++;
         }
@@ -53,7 +53,10 @@ int main()
         {
             h++;
         }
-        k[j]=min(h,p);
+        k[n-1-(j/g)][n-1-(j%g)]=min(h,p);
+        k[n-1-(j/g)][j%g]=min(h,p);
+        k[j/g][n-1-(j%g)]=min(h,p);
+        k[j/g][j%g]=min(h,p);
         ans+=min(h,p);
     }
     cout<<ans<<endl;
@@ -63,6 +66,54 @@ int main()
         cin>>x>>y;
         x--;
         y--;
-        
+        int r=k[x][y],h=0,p=0;
+        if (v[x][y]=='.')
+        {
+            v[x][y]='#';
+        }
+        else
+        {
+            v[x][y]='.';
+        }
+        if(v[x][y]=='.')
+        {
+            p++;
+        }
+        else
+        {
+            h++;
+        }
+
+        if(v[x][n-1-y]=='.')
+        {
+            p++;
+        }
+        else
+        {
+            h++;
+        }
+        if(v[n-1-x][y]=='.')
+        {
+            p++;
+        }
+        else
+        {
+            h++;
+        }
+        if(v[n-1-x][n-1-y]=='.')
+        {
+            p++;
+        }
+        else
+        {
+            h++;
+        }
+        k[x][y]=min(h,p);
+        k[x][n-1-y]=min(h,p);
+        k[n-1-x][y]=min(h,p);
+        k[n-1-x][n-1-y]=min(h,p);
+       ans-=r;
+        ans+=min(h,p);
+        cout<<ans<<endl;
     }
 }
