@@ -1,0 +1,28 @@
+#include <bits/stdc++.h>
+
+using namespace std;
+
+int main()
+{
+   int n;
+   cin>>n;
+   vector<long long> v(n);
+   for(int i=0;i<n;i++)
+   {
+        cin>>v[i];
+   }
+   sort(v.begin(),v.end());
+   long long ans=0,ans1=0;
+   for(int i=n-1;i>=0;i--)
+   {
+       long long x=v[i];
+       long long  g=x*(n-i);
+       if(g>=ans)
+       {
+           ans=g;
+           ans1=x;
+       }
+   }
+   cout<<ans<<" "<<ans1;
+
+}
