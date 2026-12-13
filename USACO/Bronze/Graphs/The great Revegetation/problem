@@ -1,0 +1,38 @@
+#include <bits/stdc++.h>
+
+using namespace std;
+
+int main()
+{
+      int n,m;
+      cin>>n>>m;
+      vector<vector<int>> graph(n+1);
+      for(int i=0;i<m;i++)
+      {
+            int x,y;
+            cin>>x>>y;
+            graph[x].push_back(y);
+            graph[y].push_back(x);
+      }
+      vector<int> v(n+1,0);
+      for(int i=1;i<=n;i++)
+      {
+            vector<bool> f(n+1,false);
+            for(int j=0;j<graph[i].size();j++)
+            {
+                  f[v[graph[i][j]]]=true;
+            }
+            for(int j=1;j<5;j++)
+            {
+                  if (f[j]==false)
+                  {
+                        v[i]=j;
+                        break;
+                  }
+            }
+      }
+      for(int i=1;i<=n;i++)
+      {
+            cout<<v[i];
+      }
+}
