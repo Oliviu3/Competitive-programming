@@ -1,0 +1,48 @@
+#include <bits/stdc++.h>
+
+using namespace std;
+void DFS(int i,int n,vector<vector<int>> graph,vector<bool>visited,vector<int> &ans)
+{
+    visited[i]=true;
+    for (int j : graph[i])
+    {
+        if (!visited[j])
+        {
+            ans[j]++;
+            DFS(j,n,graph,visited,ans);
+        }
+    }
+}
+int main()
+{
+     int n;
+     cin>>n;
+     vector<vector<int>> graph(n+1);
+     vector<bool>visited(n+1,false);
+     vector<int> ans(n+1,0);
+     for(int i=0;i<n-1;i++)
+     {
+          int a,b;
+          cin>>a>>b;
+          graph[a].push_back(b);
+     }
+    int ok=0;
+       for(int i=1;i<=n;i++)
+       {
+           DFS(i,n,graph,visited,ans);
+
+       }
+    for(int i=1;i<=n;i++)
+    {
+        if (ans[i]==n-1)
+        {
+            cout<<i;
+            ok++;
+            break;
+        }
+    }
+    if(ok==0)
+    {
+        cout<<-1;
+    }
+}
