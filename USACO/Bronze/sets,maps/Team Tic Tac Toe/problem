@@ -1,0 +1,75 @@
+#include <bits/stdc++.h>
+
+using namespace std;
+
+
+int main()
+{
+    freopen("tttt.in", "r", stdin);
+    freopen("tttt.out", "w", stdout);
+    vector<string> s(3);
+    set<char> ans;
+    set<pair<char,char>> ans1;
+    for (int i = 0; i < 3; i++)
+    {
+        cin >> s[i];
+    }
+    set<char> g;
+        for (int i = 0; i < 3; i++)
+        {
+            for (int j = 0; j < 3; j++)
+            {
+                char x = s[i][j];
+                g.insert(x);
+            }
+            if (g.size() == 2)
+            {
+                ans1.insert({*g.begin(), *g.rbegin()});
+            }
+            else if (g.size() == 1)
+                ans.insert(*g.begin());
+            g.clear();
+        }
+    for (int i = 0; i < 3; i++)
+    {
+        for (int j = 0; j < 3; j++)
+        {
+            char x = s[j][i];
+            g.insert(x);
+        }
+        if (g.size() == 2)
+        {
+            ans1.insert({*g.begin(), *g.rbegin()});
+        }
+        else if (g.size() == 1)
+            ans.insert(*g.begin());
+        g.clear();
+    }
+    for (int i = 0; i < 3; i++)
+    {
+        char x = s[i][i];
+        g.insert(x);
+    }
+    if (g.size() == 2)
+    {
+        ans1.insert({*g.begin(), *g.rbegin()});
+    }
+    else if (g.size() == 1)
+        ans.insert(*g.begin());
+    g.clear();
+    for (int i = 0; i < 3; i++)
+    {
+        char x = s[2-i][i];
+        g.insert(x);
+    }
+    if (g.size() == 2)
+    {
+        ans1.insert({*g.begin(), *g.rbegin()});
+    }
+    else if (g.size() == 1)
+        ans.insert(*g.begin());
+    g.clear();
+
+    cout << ans.size() << endl << ans1.size()<< endl;
+
+}
