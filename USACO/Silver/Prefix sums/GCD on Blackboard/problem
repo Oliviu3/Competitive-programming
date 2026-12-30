@@ -1,0 +1,50 @@
+    #include <bits/stdc++.h>
+    using namespace std;
+    int main()
+    {
+       int n;
+        cin>>n;
+        vector<int> v(n+1);
+        vector<int> p(n+1);
+        vector<int> s(n+1);
+        for(int i=1;i<=n;i++)
+        {
+            cin>>v[i];
+            if (i==1)
+            {
+                p[i]=v[i];
+            }
+            else
+            {
+                p[i]=__gcd(p[i-1],v[i]);
+            }
+        }
+        for(int i=n;i>=1;i--)
+        {
+            if (i==n)
+            {
+                s[i]=v[i];
+            }
+            else
+            {
+                s[i]=__gcd(s[i+1],v[i]);
+            }
+        }
+        int ans=0;
+        for(int i=1;i<=n;i++)
+        {
+            if(i==1)
+            {
+                ans=max(ans,s[2]);
+            }
+            else if(i==n)
+            {
+                ans=max(ans,p[n-1]);
+            }
+            else
+            {
+                ans=max(ans,__gcd(s[i+1],p[i-1]));
+            }
+        }
+        cout<<ans<<endl;
+    }
